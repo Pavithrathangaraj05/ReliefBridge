@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "ReliefBridge API v1",
+    "description": "Institution-Managed Disaster Relief Coordination and Public Transparency Platform REST API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "adminToken", "value": "" },
+    { "key": "otpToken", "value": "" },
+    { "key": "incidentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Public - List Incidents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/incidents"
+      }
+    },
+    {
+      "name": "Public - Request OTP (Need Submission)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/public/request-otp",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contact\": \"contributor@demo.org\",\n  \"contactType\": \"EMAIL\",\n  \"purpose\": \"need_submission\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Public - Verify OTP",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/public/verify-otp",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contact\": \"contributor@demo.org\",\n  \"contactType\": \"EMAIL\",\n  \"purpose\": \"need_submission\",\n  \"otp\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Public - Submit Need",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-otp-token", "value": "{{otpToken}}" }
+        ],
+        "url": "{{baseUrl}}/submissions/needs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"incidentId\": \"{{incidentId}}\",\n  \"contributor\": { \"name\": \"Ward Volunteer\", \"organization\": \"Camp 1\" },\n  \"details\": { \"category\": \"WATER\", \"title\": \"Drinking Water\", \"quantity\": 100, \"unit\": \"cases\", \"urgency\": \"CRITICAL\" },\n  \"location\": { \"address\": \"Ward 1 Camp\" }\n}"
+        }
+      }
+    },
+    {
+      "name": "Public - Transparency Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/public/dashboard/summary"
+      }
+    },
+    {
+      "name": "Admin - Login (Step 1)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/admin/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@reliefbridge.demo.org\",\n  \"password\": \"ReliefAdmin@2026!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Verify MFA OTP (Step 2)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/admin/verify-otp",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@reliefbridge.demo.org\",\n  \"otp\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Verification Queue",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/submissions"
+      }
+    },
+    {
+      "name": "Admin - Matching Suggestions",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/matching/suggestions"
+      }
+    }
+  ]
+}
