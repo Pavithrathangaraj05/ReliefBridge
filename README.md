@@ -123,8 +123,8 @@ cd server
 npm run seed
 ```
 Demo Admin Login:
-- **Email:** `admin@reliefbridge.demo.org`
-- **Password:** `ReliefAdmin@2026!`
+- **Email:** `pavithra.bt23@bitsathy.ac.in`
+- **Password:** `123456789`
 - **MFA OTP:** Displayed as a clickable Dev Adapter chip when `EMAIL_HOST` is not configured (or sent via configured SMTP).
 
 ### 4. Run Backend & Frontend
