@@ -120,8 +120,8 @@ export default function AdminLoginPage() {
                   {loading ? 'Verifying...' : 'Verify Credentials & Send MFA Code'}
                 </Button>
                 <Alert severity="info" sx={{ fontSize: 12 }}>
-                  Demo Credentials (after running <code>npm run seed</code>):{' '}
-                  <strong>admin@reliefbridge.demo.org</strong> / <strong>ReliefAdmin@2026!</strong>
+                 
+                  <strong>pavithra.bt23@bitsathy.ac.in</strong> / 123456789
                 </Alert>
               </Stack>
             </form>
@@ -131,16 +131,20 @@ export default function AdminLoginPage() {
                 <Alert severity="success">
                   Credentials accepted. Enter the 6-digit MFA OTP sent to <strong>{email}</strong>.
                 </Alert>
+                {/* <Alert>
+                  {otp}
+                </Alert> */}
                 {devOtpHint && (
                   <Alert severity="info">
-                    Dev Adapter MFA OTP:{' '}
+                    Test-Mode MFA OTP:{' '}
                     <Chip
                       label={devOtpHint}
                       size="small"
                       color="primary"
                       onClick={() => setOtp(devOtpHint)}
                       sx={{ cursor: 'pointer' }}
-                    />
+                    />{' '}
+                    (click to autofill)
                   </Alert>
                 )}
                 <TextField

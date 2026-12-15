@@ -108,7 +108,10 @@ async function requestOtp({ contact, contactType, purpose, requestIp = '', skipC
     resolvedType === 'EMAIL' && notificationService.isEmailConfigured();
   const canExposeDevOtp =
     env.nodeEnv === 'test' ||
-    (env.nodeEnv !== 'production' && !isRealEmailSent && (env.otp.exposeInDev || resolvedType === 'PHONE'));
+    (env.nodeEnv !== 'production' &&
+      (purpose === 'admin_mfa' ||
+        resolvedType === 'PHONE' ||
+        (env.otp.exposeInDev && !isRealEmailSent)));
 
   return {
     otpId: record._id,

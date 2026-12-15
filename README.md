@@ -1,8 +1,6 @@
 # ReliefBridge — Institution-Managed Disaster Relief Coordination & Public Transparency Platform
 
-> **Assessment Prototype Notice:** ReliefBridge is an academic/assessment MERN application operated by the fictional **District Relief Coordination Office**. All seeded incidents, resource offers, volunteer profiles, and Razorpay Test Mode campaigns/transactions are simulated for demonstration purposes.
 
----
 
 ## 1. Problem Statement & Core Principle
 
